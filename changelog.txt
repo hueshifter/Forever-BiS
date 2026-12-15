@@ -2,6 +2,7 @@ ARMERÍA DE KHAZAD DUM — HISTORIAL DE CAMBIOS
 ================================================
 
 15/12/2026
+- Se agregó el crédito a Mythic y un acceso a la armería del gremio Rooster en el encabezado.
 - Se renovó el estilo visual de la armería con arte clásico de Warcraft, tarjetas ampliadas y detalles adaptados por clase.
 - Se añadieron escudos a las tarjetas de especialización y se ajustó el espacio del inicio y de las métricas.
 - Se cambió la fuente de rankings y listas a Hueshifter's Bis list en Google Sheets.
