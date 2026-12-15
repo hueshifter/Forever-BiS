@@ -1,0 +1,22 @@
+ARMERÍA DE KHAZAD DUM — HISTORIAL DE CAMBIOS
+================================================
+
+15/12/2026
+- Se cambió la fuente de rankings y listas a Hueshifter's Bis list en Google Sheets.
+- Se agregó una pestaña Tanque con la clasificación TPS de las especializaciones disponibles.
+- Se agregó un enlace “Changelog” al pie de página del inicio, la selección de clase y las fichas de especialización.
+- Se creó este documento de texto para registrar los cambios del proyecto.
+
+MEJORAS ANTERIORES
+------------------
+- Se creó el inicio con accesos a todas las clases y páginas para sus especializaciones.
+- Se añadieron rankings de DPS y sanación (HPS), con navegación a la especialización correspondiente.
+- Se incorporaron listas de objetos BiS, enlaces a Wowhead y gráficas de estadísticas.
+- Se corrigieron enlaces de DPS y sanación; las cifras de 1105 HPS corresponden a Sacerdote Sagrado y 856 HPS a Paladín Sagrado.
+- Se aplicaron los colores de clase y se agregaron los escudos de cada clase.
+- Se ajustaron las fichas de especialización: escudo ampliado sin marco, resumen de atributos retirado y clase destacada en el ranking.
+- Se actualizaron el título, el pie de página y el logo principal.
+
+DATOS
+-----
+Los rankings y las listas BiS se basan en Hueshifter's Bis list en Google Sheets. Los enlaces de objetos y la información disponible de estadísticas apuntan a Wowhead.

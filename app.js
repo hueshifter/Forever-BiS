@@ -27,6 +27,34 @@ let itemIndex = new Map();
 let selected = null;
 let currentRanking = "dps";
 
+let wowheadMouse = { x: 0, y: 0 };
+let wowheadPositionFrame = 0;
+function positionWowheadTooltip() {
+  wowheadPositionFrame = 0;
+  const tooltip = document.querySelector(".wowhead-tooltip");
+  if (!tooltip || !tooltip.getClientRects().length) return;
+  const bounds = tooltip.getBoundingClientRect();
+  const gap = 14;
+  const left = wowheadMouse.x + bounds.width + gap < window.innerWidth
+    ? wowheadMouse.x + gap
+    : Math.max(8, wowheadMouse.x - bounds.width - gap);
+  const top = wowheadMouse.y + bounds.height + gap < window.innerHeight
+    ? wowheadMouse.y + gap
+    : Math.max(8, wowheadMouse.y - bounds.height - gap);
+  Object.assign(tooltip.style, { position: "fixed", left: `${left}px`, top: `${top}px`, right: "auto", bottom: "auto", zIndex: "10000" });
+}
+function scheduleWowheadTooltipPosition(event) {
+  wowheadMouse = { x: event.clientX, y: event.clientY };
+  if (!wowheadPositionFrame) wowheadPositionFrame = requestAnimationFrame(positionWowheadTooltip);
+}
+document.addEventListener("pointermove", scheduleWowheadTooltipPosition, true);
+document.addEventListener("mouseover", (event) => {
+  if (event.target.closest?.(".wowhead-link")) requestAnimationFrame(positionWowheadTooltip);
+}, true);
+new MutationObserver(() => {
+  if (!wowheadPositionFrame) wowheadPositionFrame = requestAnimationFrame(positionWowheadTooltip);
+}).observe(document.documentElement, { childList: true, subtree: true });
+
 function normalize(value) {
   return value.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 }
@@ -57,12 +85,14 @@ function rankClass(rank) { return rank.classKeyLabel || specForRank(rank)?.cls.n
 function renderRanking() {
   const ranking = $("#ranking");
   const entries = data.rankings[currentRanking] || [];
-  const scoreField = currentRanking === "healing" ? "hps" : "dps";
-  ranking.setAttribute("aria-label", currentRanking === "dps" ? "Ranking de DPS" : "Ranking de sanación HPS");
-  $("#tab-dps").classList.toggle("active", currentRanking === "dps");
-  $("#tab-dps").setAttribute("aria-selected", String(currentRanking === "dps"));
-  $("#tab-healing").classList.toggle("active", currentRanking === "healing");
-  $("#tab-healing").setAttribute("aria-selected", String(currentRanking === "healing"));
+  const scoreField = { dps: "dps", healing: "hps", tank: "tps" }[currentRanking];
+  const rankingLabel = { dps: "Ranking de DPS", healing: "Ranking de sanación HPS", tank: "Ranking de tanques TPS" }[currentRanking];
+  ranking.setAttribute("aria-label", rankingLabel);
+  document.querySelectorAll(".ranking-tab").forEach((tab) => {
+    const active = tab.dataset.ranking === currentRanking;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", String(active));
+  });
   ranking.innerHTML = [...entries].sort((a, b) => b[scoreField] - a[scoreField]).map((entry, i) => {
     const target = specForRank(entry);
     const active = target && selected && target.spec.name === selected.spec.name && target.cls.key === selected.cls.key;
@@ -91,14 +121,15 @@ function renderHome() {
 
 function renderClassSelection(cls) {
   selected = null;
-  $("#welcome").classList.add("hidden"); $("#class-view").classList.remove("hidden"); $("#home-footer").classList.add("hidden"); $("#detail").classList.add("hidden");
+  $("#welcome").classList.add("hidden"); $("#class-view").classList.remove("hidden"); $("#home-footer").classList.remove("hidden"); $("#detail").classList.add("hidden");
   $("#crumb-class").textContent = cls.name.toLocaleUpperCase("es");
   $("#class-title").textContent = `Especializaciones de ${cls.name}`;
   $("#class-description").textContent = `Elige una de las ${cls.specs.length} especializaciones disponibles para ver su lista de equipo recomendada.`;
   $("#spec-grid").innerHTML = cls.specs.map((spec) => {
     const dps = rankForSpec(spec, "dps", cls);
     const hps = rankForSpec(spec, "healing", cls);
-    const scores = [dps && `${Math.round(dps.dps).toLocaleString("es-UY")} DPS`, hps && `${Math.round(hps.hps).toLocaleString("es-UY")} HPS`].filter(Boolean);
+    const tank = rankForSpec(spec, "tank", cls);
+    const scores = [dps && `${Math.round(dps.dps).toLocaleString("es-UY")} DPS`, hps && `${Math.round(hps.hps).toLocaleString("es-UY")} HPS`, tank && `${Math.round(tank.tps).toLocaleString("es-UY")} TPS`].filter(Boolean);
     const meta = `${scores.join(" · ") || "Sin ranking publicado"} · ver lista BiS`;
     return `<a class="class-card" style="--class-color:#${cls.color}" href="#${cls.key}/${slug(spec.name)}/alltime"><b>${spec.name}</b><span>${meta}</span></a>`;
   }).join("");
@@ -168,7 +199,8 @@ async function renderStats(spec) {
 
 function renderDetail(cls, spec) {
   selected = { cls, spec };
-  if (currentRanking === "dps" && !rankForSpec(spec, "dps", cls) && rankForSpec(spec, "healing", cls)) currentRanking = "healing";
+  const specRanking = ["tank", "healing", "dps"].find((ranking) => rankForSpec(spec, ranking, cls)) || "dps";
+  currentRanking = specRanking;
   $("#welcome").classList.add("hidden"); $("#home-footer").classList.add("hidden"); $("#detail").classList.remove("hidden");
   $("#crumb-class").textContent = cls.name.toLocaleUpperCase("es");
   const crestFiles = { warrior: "guerrero", paladin: "paladin", hunter: "cazador", shaman: "chaman", mage: "mago", priest: "sacerdote", warlock: "brujo", rogue: "picaro" };
@@ -180,10 +212,10 @@ function renderDetail(cls, spec) {
   $("#hero-class").textContent = cls.name.toLocaleUpperCase("es");
   $("#hero-title").textContent = spec.name;
   $("#hero-subtitle").textContent = `Equipo recomendado para ${spec.name} · ${cls.name}`;
-  const rank = rankForSpec(spec, currentRanking, cls);
-  $("#hero-metric-label").textContent = currentRanking === "healing" ? "SANACIÓN POR SEGUNDO" : "DAÑO POR SEGUNDO";
-  $("#hero-metric-source").textContent = currentRanking === "healing" ? "RANKING HPS" : "RANKING DPS";
-  $("#hero-dps").textContent = rank ? Math.round(currentRanking === "healing" ? rank.hps : rank.dps).toLocaleString("es-UY") : "Sin dato";
+  const rank = rankForSpec(spec, specRanking, cls);
+  $("#hero-metric-label").textContent = { dps: "DAÑO POR SEGUNDO", healing: "SANACIÓN POR SEGUNDO", tank: "AMENAZA POR SEGUNDO" }[specRanking];
+  $("#hero-metric-source").textContent = { dps: "RANKING DPS", healing: "RANKING HPS", tank: "RANKING TPS" }[specRanking];
+  $("#hero-dps").textContent = rank ? Math.round(rank[{ dps: "dps", healing: "hps", tank: "tps" }[specRanking]]).toLocaleString("es-UY") : "Sin dato";
   renderGear(spec); renderStats(spec); renderRanking();
 }
 
@@ -202,8 +234,7 @@ async function init() {
     const response = await fetch(DATA_URL);
     if (!response.ok) throw new Error("No se pudieron leer las listas locales.");
     data = await response.json();
-    $("#tab-dps").onclick = () => setRanking("dps");
-    $("#tab-healing").onclick = () => setRanking("healing");
+    document.querySelectorAll(".ranking-tab").forEach((tab) => tab.addEventListener("click", () => setRanking(tab.dataset.ranking)));
     handleRoute();
     window.addEventListener("hashchange", handleRoute);
   } catch (error) {

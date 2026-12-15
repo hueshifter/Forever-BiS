@@ -11,3 +11,5 @@
 @media(max-width:650px){.rank-spec{font-size:9px}.rank-class{font-size:11px}}
 .hero-icon{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;width:136px!important;height:136px!important;flex-basis:136px!important;overflow:visible}.hero-icon img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 12px #0009)}
 @media(max-width:650px){.hero-icon{width:96px!important;height:96px!important;flex-basis:96px!important}}
+.changelog-link{color:var(--gold);text-decoration:underline;text-decoration-color:#d8aa5855;text-underline-offset:3px;transition:color .2s}.changelog-link:hover{color:var(--gold2)}
+.class-card::after{content:none}
