@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11100e" />
+    <meta name="description" content="Listas de equipo BiS y rankings DPS para WoW Forever." />
+    <title>armeria de Khazad Dum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="class-selection.css" />
+    <script>const whTooltips = {colorLinks: true, iconizeLinks: false, renameLinks: false};</script>
+    <script src="https://wow.zamimg.com/js/tooltips.js" async></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#home" aria-label="Forever BiS inicio">
+          <img class="brand-mark" src="assets/Logo.webp" alt="" />
+          <span><strong>Khazad Dum</strong><small>BEST IN SLOT</small></span>
+        </a>
+        <div class="side-label">CLASIFICACIÓN <span>▾</span></div>
+        <div class="ranking-tabs" role="tablist" aria-label="Tipo de clasificación">
+          <button id="tab-dps" class="ranking-tab active" role="tab" aria-selected="true" data-ranking="dps">DPS</button>
+          <button id="tab-healing" class="ranking-tab" role="tab" aria-selected="false" data-ranking="healing">SANACIÓN</button>
+        </div>
+        <div id="ranking" class="ranking-list" aria-label="Ranking de DPS"></div>
+        <div class="side-foot"><span class="status-dot"></span> Datos de la planilla del proyecto</div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="crumb"><span>WOW FOREVER</span><b>/</b><span id="crumb-class">TODAS LAS CLASES</span></div>
+          <div class="top-actions"><span class="realm"><i></i> NIVEL 60 · PVE</span><span class="avatar"><img src="assets/Logo.webp" alt="Armería de Khazad Dum" /></span></div>
+        </header>
+
+        <section id="welcome" class="welcome hidden">
+          <img class="home-logo" src="assets/Logo.webp" alt="Forever BiS" />
+          <div class="eyebrow"><span></span> COMPENDIO DE EQUIPO</div>
+          <h1>Armería de <em>Khazad Dum</em></h1>
+          <p>El equipo ideal para cada especialización. Explora los rankings y descubre dónde conseguir cada pieza.</p>
+          <div class="class-grid" id="class-grid"></div>
+        </section>
+
+        <section id="class-view" class="welcome hidden">
+          <a class="back-link" href="#home">← VOLVER A TODAS LAS CLASES</a>
+          <div class="eyebrow"><span></span> ELIGE TU CAMINO</div>
+          <h1 id="class-title">Especializaciones</h1>
+          <p id="class-description">Selecciona una especialización para ver su equipo recomendado.</p>
+          <div class="class-grid spec-grid" id="spec-grid"></div>
+        </section>
+
+        <section id="detail" class="detail-view hidden">
+          <div class="hero" id="hero">
+            <div class="hero-icon" id="hero-icon"><img id="hero-crest" alt="" /></div>
+            <div class="hero-copy">
+              <div class="eyebrow"><span></span><span id="hero-class">CLASE</span><b>/</b> EQUIPO RECOMENDADO</div>
+              <h1 id="hero-title">Especialización</h1>
+              <p id="hero-subtitle">Conjunto recomendado para maximizar tu potencial.</p>
+            </div>
+            <div class="dps-card"><small id="hero-metric-label">DAÑO POR SEGUNDO</small><strong id="hero-dps">—</strong><span id="hero-metric-source">CLASIFICACIÓN DPS</span></div>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel gear-panel">
+              <div class="panel-heading"><div><span class="section-kicker">EQUIPAMIENTO</span><h2>Lista BiS</h2></div><span class="piece-count" id="piece-count">0 piezas</span></div>
+              <div class="gear-head"><span>RANURA</span><span>OBJETO</span><span>ORIGEN</span></div>
+              <div id="gear-list" class="gear-list"></div>
+              <div class="gear-note"><span>✦</span> BiS · Mejor objeto disponible para esta especialización</div>
+            </section>
+
+          </div>
+          <footer class="detail-footer"><span>FOREVER BIS COMPENDIUM</span><span id="updated-note">Listas basadas en la planilla del proyecto</span></footer>
+        </section>
+
+        <footer id="home-footer" class="home-footer hidden">Última actualización: 15/12/2026 <span>·</span> Creado por Hueshifter</footer>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
