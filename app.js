@@ -131,7 +131,8 @@ function renderClassSelection(cls) {
     const tank = rankForSpec(spec, "tank", cls);
     const scores = [dps && `${Math.round(dps.dps).toLocaleString("es-UY")} DPS`, hps && `${Math.round(hps.hps).toLocaleString("es-UY")} HPS`, tank && `${Math.round(tank.tps).toLocaleString("es-UY")} TPS`].filter(Boolean);
     const meta = `${scores.join(" · ") || "Sin ranking publicado"} · ver lista BiS`;
-    return `<a class="class-card" style="--class-color:#${cls.color}" href="#${cls.key}/${slug(spec.name)}/alltime"><b>${spec.name}</b><span>${meta}</span></a>`;
+    const crestFiles = { warrior: "guerrero", paladin: "paladin", hunter: "cazador", shaman: "chaman", mage: "mago", priest: "sacerdote", warlock: "brujo", rogue: "picaro" };
+    return `<a class="class-card" style="--class-color:#${cls.color}" href="#${cls.key}/${slug(spec.name)}/alltime"><img class="spec-card-crest" src="assets/class%20crest/${crestFiles[cls.key]}.png" alt=""/><b>${spec.name}</b><span>${meta}</span></a>`;
   }).join("");
   renderRanking();
 }
