@@ -1,10 +1,12 @@
 import json
+from pathlib import Path
 import re
 from urllib.parse import quote
 import zipfile
 import xml.etree.ElementTree as ET
 
-BOOK = "google-sheet.xlsx"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+BOOK = PROJECT_ROOT / "database.xlsx"
 NS = {
     "m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
     "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
@@ -142,6 +144,6 @@ class_sources = [
     ("Pícaro", "Picaro", "rogue"),
 ]
 data = {"rankings": {"dps": rankings, "healing": healing_rankings, "tank": tank_rankings}, "classes": [build_class(*entry) for entry in class_sources]}
-with open("data.json", "w", encoding="utf-8") as output:
+with (PROJECT_ROOT / "data.json").open("w", encoding="utf-8") as output:
     json.dump(data, output, ensure_ascii=False, separators=(",", ":"))
 print(f"Exportadas {len(rankings)} rankings DPS, {len(healing_rankings)} rankings HPS, {len(tank_rankings)} rankings TPS, colores para {len(class_colors)} clases y {sum(len(c['specs']) for c in data['classes'])} listas.")
