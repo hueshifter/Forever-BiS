@@ -1,0 +1,726 @@
+{
+  "missing": {
+    "Horizon Choker": 13085,
+    "Alcor's Sunrazor": 14555,
+    "Fordring's Seal": 16058,
+    "Wildstaff": 20556,
+    "Heart of Wyrmthalak": 22321,
+    "Black Dragonscale Helm": 252605,
+    "Blessed Band of Light": 272407,
+    "Adaptive Combat Assistant": 272437
+  },
+  "items": {
+    "647": {
+      "quality": 4,
+      "icon": "inv_sword_19"
+    },
+    "812": {
+      "quality": 4,
+      "icon": "inv_staff_29"
+    },
+    "873": {
+      "quality": 4,
+      "icon": "inv_staff_13"
+    },
+    "940": {
+      "quality": 4,
+      "icon": "inv_chest_cloth_26"
+    },
+    "944": {
+      "quality": 4,
+      "icon": "inv_staff_07"
+    },
+    "1443": {
+      "quality": 4,
+      "icon": "inv_jewelry_amulet_01"
+    },
+    "1728": {
+      "quality": 4,
+      "icon": "inv_sword_22"
+    },
+    "2100": {
+      "quality": 4,
+      "icon": "inv_weapon_rifle_06"
+    },
+    "2801": {
+      "quality": 4,
+      "icon": "inv_sword_10"
+    },
+    "5248": {
+      "quality": 2,
+      "icon": "inv_wand_02"
+    },
+    "11302": {
+      "quality": 3,
+      "icon": "inv_jewelry_talisman_06"
+    },
+    "11684": {
+      "quality": 4,
+      "icon": "spell_frost_frostbrand"
+    },
+    "11815": {
+      "quality": 3,
+      "icon": "inv_jewelry_talisman_01"
+    },
+    "11819": {
+      "quality": 3,
+      "icon": "inv_jewelry_talisman_06"
+    },
+    "11832": {
+      "quality": 3,
+      "icon": "inv_jewelry_amulet_07"
+    },
+    "12103": {
+      "quality": 3,
+      "icon": "inv_jewelry_talisman_08"
+    },
+    "12543": {
+      "quality": 3,
+      "icon": "inv_jewelry_ring_05"
+    },
+    "12548": {
+      "quality": 3,
+      "icon": "inv_jewelry_ring_05"
+    },
+    "12554": {
+      "quality": 3,
+      "icon": "inv_gauntlets_32"
+    },
+    "12590": {
+      "quality": 4,
+      "icon": "inv_weapon_shortblade_25"
+    },
+    "12632": {
+      "quality": 3,
+      "icon": "inv_gauntlets_30"
+    },
+    "12640": {
+      "quality": 4,
+      "icon": "inv_helmet_36"
+    },
+    "12651": {
+      "quality": 3,
+      "icon": "inv_weapon_crossbow_04"
+    },
+    "12653": {
+      "quality": 3,
+      "icon": "inv_weapon_bow_08"
+    },
+    "12927": {
+      "quality": 3,
+      "icon": "inv_shoulder_10"
+    },
+    "12930": {
+      "quality": 3,
+      "icon": "inv_misc_root_02"
+    },
+    "12936": {
+      "quality": 3,
+      "icon": "inv_bracer_17"
+    },
+    "12960": {
+      "quality": 3,
+      "icon": "inv_helmet_24"
+    },
+    "12966": {
+      "quality": 3,
+      "icon": "inv_bracer_07"
+    },
+    "13001": {
+      "quality": 3,
+      "icon": "inv_jewelry_ring_12"
+    },
+    "13023": {
+      "quality": 3,
+      "icon": "inv_weapon_bow_11"
+    },
+    "13085": {
+      "quality": 3,
+      "icon": "inv_jewelry_necklace_11"
+    },
+    "13213": {
+      "quality": 3,
+      "icon": "inv_misc_gem_pearl_01"
+    },
+    "13249": {
+      "quality": 3,
+      "icon": "inv_staff_13"
+    },
+    "13314": {
+      "quality": 4,
+      "icon": "inv_chest_cloth_12"
+    },
+    "13340": {
+      "quality": 3,
+      "icon": "inv_misc_cape_20"
+    },
+    "13346": {
+      "quality": 3,
+      "icon": "inv_chest_cloth_08"
+    },
+    "13396": {
+      "quality": 3,
+      "icon": "inv_misc_bone_elfskull_01"
+    },
+    "13400": {
+      "quality": 3,
+      "icon": "inv_bracer_17"
+    },
+    "13937": {
+      "quality": 4,
+      "icon": "inv_jewelry_talisman_12"
+    },
+    "13938": {
+      "quality": 3,
+      "icon": "inv_misc_bone_taurenskull_01"
+    },
+    "13967": {
+      "quality": 3,
+      "icon": "inv_boots_plate_04"
+    },
+    "13969": {
+      "quality": 3,
+      "icon": "inv_bracer_16"
+    },
+    "14136": {
+      "quality": 3,
+      "icon": "inv_chest_cloth_49"
+    },
+    "14146": {
+      "quality": 4,
+      "icon": "inv_gauntlets_06"
+    },
+    "14152": {
+      "quality": 4,
+      "icon": "inv_chest_cloth_38"
+    },
+    "14153": {
+      "quality": 4,
+      "icon": "inv_chest_cloth_51"
+    },
+    "14551": {
+      "quality": 4,
+      "icon": "inv_gauntlets_30"
+    },
+    "14553": {
+      "quality": 4,
+      "icon": "inv_belt_09"
+    },
+    "14555": {
+      "quality": 4,
+      "icon": "inv_sword_34"
+    },
+    "14616": {
+      "quality": 3,
+      "icon": "inv_boots_01"
+    },
+    "15056": {
+      "quality": 3,
+      "icon": "inv_chest_leather_08"
+    },
+    "15058": {
+      "quality": 3,
+      "icon": "inv_shoulder_05"
+    },
+    "15062": {
+      "quality": 3,
+      "icon": "inv_pants_wolf"
+    },
+    "15063": {
+      "quality": 3,
+      "icon": "inv_gauntlets_26"
+    },
+    "15411": {
+      "quality": 3,
+      "icon": "inv_jewelry_talisman_07"
+    },
+    "16058": {
+      "quality": 3,
+      "icon": "inv_jewelry_ring_19"
+    },
+    "16681": {
+      "quality": 3,
+      "icon": "inv_bracer_17"
+    },
+    "16682": {
+      "quality": 3,
+      "icon": "inv_boots_02"
+    },
+    "16690": {
+      "quality": 3,
+      "icon": "inv_chest_cloth_11"
+    },
+    "16693": {
+      "quality": 3,
+      "icon": "inv_crown_01"
+    },
+    "16695": {
+      "quality": 3,
+      "icon": "inv_shoulder_02"
+    },
+    "16718": {
+      "quality": 3,
+      "icon": "inv_shoulder_01"
+    },
+    "17045": {
+      "quality": 3,
+      "icon": "inv_jewelry_ring_25"
+    },
+    "17713": {
+      "quality": 3,
+      "icon": "inv_jewelry_ring_17"
+    },
+    "18323": {
+      "quality": 3,
+      "icon": "inv_weapon_bow_03"
+    },
+    "18371": {
+      "quality": 3,
+      "icon": "inv_battery_02"
+    },
+    "18386": {
+      "quality": 3,
+      "icon": "inv_pants_06"
+    },
+    "18392": {
+      "quality": 3,
+      "icon": "inv_weapon_shortblade_05"
+    },
+    "18395": {
+      "quality": 3,
+      "icon": "inv_jewelry_ring_11"
+    },
+    "18405": {
+      "quality": 4,
+      "icon": "inv_belt_31"
+    },
+    "18407": {
+      "quality": 3,
+      "icon": "inv_gauntlets_19"
+    },
+    "18467": {
+      "quality": 3,
+      "icon": "inv_jewelry_talisman_10"
+    },
+    "18471": {
+      "quality": 3,
+      "icon": "inv_jewelry_talisman_10"
+    },
+    "18496": {
+      "quality": 3,
+      "icon": "inv_misc_cape_02"
+    },
+    "18507": {
+      "quality": 3,
+      "icon": "inv_boots_05"
+    },
+    "18510": {
+      "quality": 4,
+      "icon": "inv_misc_cape_01"
+    },
+    "18527": {
+      "quality": 3,
+      "icon": "inv_gauntlets_10"
+    },
+    "18691": {
+      "quality": 3,
+      "icon": "inv_jewelry_necklace_06"
+    },
+    "18717": {
+      "quality": 3,
+      "icon": "inv_hammer_06"
+    },
+    "18720": {
+      "quality": 3,
+      "icon": "inv_shoulder_23"
+    },
+    "18723": {
+      "quality": 3,
+      "icon": "inv_jewelry_necklace_01"
+    },
+    "18735": {
+      "quality": 3,
+      "icon": "inv_boots_03"
+    },
+    "18756": {
+      "quality": 3,
+      "icon": "inv_shield_17"
+    },
+    "19050": {
+      "quality": 3,
+      "icon": "inv_shoulder_19"
+    },
+    "19288": {
+      "quality": 4,
+      "icon": "inv_misc_ticket_tarot_bluedragon_01"
+    },
+    "19289": {
+      "quality": 4,
+      "icon": "inv_misc_ticket_tarot_maelstrom_01"
+    },
+    "19323": {
+      "quality": 4,
+      "icon": "inv_hammer_13"
+    },
+    "19325": {
+      "quality": 4,
+      "icon": "inv_jewelry_ring_35"
+    },
+    "19587": {
+      "quality": 4,
+      "icon": "inv_bracer_12"
+    },
+    "19595": {
+      "quality": 4,
+      "icon": "inv_bracer_13"
+    },
+    "20037": {
+      "quality": 3,
+      "icon": "inv_misc_gem_topaz_01"
+    },
+    "20068": {
+      "quality": 4,
+      "icon": "inv_misc_cape_02"
+    },
+    "20220": {
+      "quality": 4,
+      "icon": "inv_wand_04"
+    },
+    "20512": {
+      "quality": 3,
+      "icon": "inv_misc_gem_pearl_04"
+    },
+    "20556": {
+      "quality": 3,
+      "icon": "inv_staff_goldfeathered_01"
+    },
+    "21278": {
+      "quality": 3,
+      "icon": "inv_gauntlets_05"
+    },
+    "21563": {
+      "quality": 4,
+      "icon": "inv_jewelry_ring_34"
+    },
+    "22231": {
+      "quality": 3,
+      "icon": "inv_boots_cloth_02"
+    },
+    "22240": {
+      "quality": 3,
+      "icon": "inv_boots_chain_04"
+    },
+    "22267": {
+      "quality": 3,
+      "icon": "inv_helmet_62"
+    },
+    "22268": {
+      "quality": 3,
+      "icon": "inv_jewelry_talisman_09"
+    },
+    "22321": {
+      "quality": 3,
+      "icon": "inv_misc_gem_bloodstone_01"
+    },
+    "22336": {
+      "quality": 3,
+      "icon": "inv_shield_02"
+    },
+    "22339": {
+      "quality": 3,
+      "icon": "inv_jewelry_ring_35"
+    },
+    "22342": {
+      "quality": 3,
+      "icon": "inv_pants_09"
+    },
+    "22343": {
+      "quality": 3,
+      "icon": "inv_gauntlets_11"
+    },
+    "22383": {
+      "quality": 4,
+      "icon": "inv_sword_51"
+    },
+    "22403": {
+      "quality": 3,
+      "icon": "inv_jewelry_necklace_10"
+    },
+    "22433": {
+      "quality": 3,
+      "icon": "inv_jewelry_ring_16"
+    },
+    "22672": {
+      "quality": 4,
+      "icon": "inv_pants_plate_20"
+    },
+    "22748": {
+      "quality": 4,
+      "icon": "inv_pants_03"
+    },
+    "23199": {
+      "quality": 3,
+      "icon": "inv_relics_totemofrage"
+    },
+    "226826": {
+      "quality": 3,
+      "icon": "inv_shoulder_07"
+    },
+    "226827": {
+      "quality": 3,
+      "icon": "inv_pants_02"
+    },
+    "226829": {
+      "quality": 4,
+      "icon": "inv_helmet_41"
+    },
+    "226830": {
+      "quality": 3,
+      "icon": "inv_bracer_07"
+    },
+    "226831": {
+      "quality": 4,
+      "icon": "inv_boots_08"
+    },
+    "226857": {
+      "quality": 4,
+      "icon": "inv_boots_plate_03"
+    },
+    "226858": {
+      "quality": 3,
+      "icon": "inv_shoulder_30"
+    },
+    "226859": {
+      "quality": 3,
+      "icon": "inv_pants_04"
+    },
+    "226861": {
+      "quality": 4,
+      "icon": "inv_gauntlets_26"
+    },
+    "226862": {
+      "quality": 4,
+      "icon": "inv_chest_plate03"
+    },
+    "226864": {
+      "quality": 3,
+      "icon": "inv_belt_34"
+    },
+    "226910": {
+      "quality": 3,
+      "icon": "inv_pants_08"
+    },
+    "226929": {
+      "quality": 3,
+      "icon": "inv_jewelry_ring_23"
+    },
+    "226930": {
+      "quality": 4,
+      "icon": "inv_gauntlets_17"
+    },
+    "226931": {
+      "quality": 4,
+      "icon": "inv_boots_02"
+    },
+    "226933": {
+      "quality": 3,
+      "icon": "inv_pants_06"
+    },
+    "226948": {
+      "quality": 3,
+      "icon": "inv_belt_10"
+    },
+    "226949": {
+      "quality": 3,
+      "icon": "inv_belt_31"
+    },
+    "226952": {
+      "quality": 4,
+      "icon": "inv_boots_05"
+    },
+    "226953": {
+      "quality": 3,
+      "icon": "inv_belt_31"
+    },
+    "226969": {
+      "quality": 3,
+      "icon": "inv_shoulder_10"
+    },
+    "226970": {
+      "quality": 3,
+      "icon": "inv_bracer_14"
+    },
+    "226971": {
+      "quality": 3,
+      "icon": "inv_belt_11"
+    },
+    "226973": {
+      "quality": 4,
+      "icon": "inv_chest_plate03"
+    },
+    "226974": {
+      "quality": 4,
+      "icon": "inv_boots_plate_03"
+    },
+    "226975": {
+      "quality": 4,
+      "icon": "inv_gauntlets_19"
+    },
+    "226978": {
+      "quality": 3,
+      "icon": "inv_belt_11"
+    },
+    "226982": {
+      "quality": 4,
+      "icon": "inv_gauntlets_19"
+    },
+    "226983": {
+      "quality": 4,
+      "icon": "inv_boots_plate_03"
+    },
+    "226995": {
+      "quality": 3,
+      "icon": "inv_shoulder_10"
+    },
+    "227002": {
+      "quality": 4,
+      "icon": "inv_helmet_04"
+    },
+    "227022": {
+      "quality": 4,
+      "icon": "inv_gauntlets_11"
+    },
+    "227024": {
+      "quality": 4,
+      "icon": "inv_chest_chain_11"
+    },
+    "249469": {
+      "quality": 3,
+      "icon": "inv_misc_gem_sapphire_01"
+    },
+    "250575": {
+      "quality": 3,
+      "icon": "inv_belt_13"
+    },
+    "250598": {
+      "quality": 4,
+      "icon": "inv_pants_plate_02"
+    },
+    "250599": {
+      "quality": 4,
+      "icon": "inv_helmet_22"
+    },
+    "252483": {
+      "quality": 4,
+      "icon": "inv_chest_leather_08"
+    },
+    "252484": {
+      "quality": 4,
+      "icon": "inv_chest_fur"
+    },
+    "252486": {
+      "quality": 4,
+      "icon": "inv_pants_leather_26"
+    },
+    "252561": {
+      "quality": 4,
+      "icon": "inv_helmet_32"
+    },
+    "252605": {
+      "quality": 4,
+      "icon": "inv_helmet_09"
+    },
+    "270225": {
+      "quality": 2,
+      "icon": "inv_qiraj_jewelglyphed"
+    },
+    "270276": {
+      "quality": 2,
+      "icon": "inv_misc_coin_08"
+    },
+    "271940": {
+      "quality": 4,
+      "icon": "inv_gauntlets_29"
+    },
+    "271956": {
+      "quality": 4,
+      "icon": "inv_shoulder_12"
+    },
+    "272393": {
+      "quality": 4,
+      "icon": "inv_belt_43a"
+    },
+    "272395": {
+      "quality": 4,
+      "icon": "inv_belt_26"
+    },
+    "272397": {
+      "quality": 4,
+      "icon": "inv_belt_25"
+    },
+    "272403": {
+      "quality": 4,
+      "icon": "inv_belt_33"
+    },
+    "272406": {
+      "quality": 3,
+      "icon": "inv_jewelry_ring_24"
+    },
+    "272407": {
+      "quality": 3,
+      "icon": "inv_jewelry_ring_60"
+    },
+    "272408": {
+      "quality": 3,
+      "icon": "inv_jewelry_ring_01"
+    },
+    "272411": {
+      "quality": 3,
+      "icon": "inv_misc_cape_05"
+    },
+    "272414": {
+      "quality": 3,
+      "icon": "inv_misc_cape_10"
+    },
+    "272431": {
+      "quality": 3,
+      "icon": "ability_shaman_manatidetotem"
+    },
+    "272434": {
+      "quality": 3,
+      "icon": "inv_misc_book_12"
+    },
+    "272435": {
+      "quality": 3,
+      "icon": "inv_misc_book_04"
+    },
+    "272436": {
+      "quality": 3,
+      "icon": "inv_misc_book_11"
+    },
+    "272437": {
+      "quality": 3,
+      "icon": "inv_engineering_90_lightningbox"
+    },
+    "272439": {
+      "quality": 3,
+      "icon": "inv_misc_enggizmos_36"
+    },
+    "274613": {
+      "quality": 3,
+      "icon": "inv_misc_cape_15"
+    },
+    "275837": {
+      "quality": 2,
+      "icon": "inv_wand_11"
+    },
+    "280065": {
+      "quality": 3,
+      "icon": "inv_misc_bone_01"
+    },
+    "287070": {
+      "quality": 3,
+      "icon": "inv_spear_05"
+    }
+  }
+}

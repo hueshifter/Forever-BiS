@@ -1,12 +1,5 @@
 const DATA_URL = "./data.json";
-const STAT_FIELDS = [
-  ["strength", "Fuerza"], ["agility", "Agilidad"], ["stamina", "Aguante"],
-  ["intellect", "Intelecto"], ["spirit", "Espíritu"], ["armor", "Armadura"],
-  ["attackPower", "Poder de ataque"], ["spellPower", "Poder con hechizos"],
-  ["hit", "Prob. de golpe %"], ["crit", "Prob. crítica %"],
-];
 const WOWHEAD_TOOLTIP = "https://nether.wowhead.com/tooltip/item/";
-const CLASS_ICONS = { warrior: "⚔", paladin: "✥", hunter: "➶", shaman: "ϟ", mage: "✧", priest: "☼", warlock: "☾", rogue: "⌁" };
 const RANK_NAMES = {
   sutileza: "Subtlety", combate: "Combat", asesinato: "Assasination", furia: "Fury", armas: "Arms",
   proteccion: "Protection", retribucion: "Retribution", sagrado: "Holy", shockadin: "Shockadin",
@@ -23,7 +16,17 @@ const RANK_NAMES = {
 };
 const $ = (selector) => document.querySelector(selector);
 let data;
-let itemIndex = new Map();
+const crestFiles = { warrior: "guerrero", paladin: "paladin", hunter: "cazador", shaman: "chaman", mage: "mago", priest: "sacerdote", warlock: "brujo", rogue: "picaro" };
+let catalog = { items: {}, missing: {} };
+const acquired = new Set();
+const storageKey = "khazad-dum:gear:v1";
+let persistent = true;
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+  saved.forEach(key => acquired.add(key));
+} catch {
+  persistent = false;
+}
 let selected = null;
 let currentRanking = "dps";
 
@@ -97,7 +100,7 @@ function renderRanking() {
     const target = specForRank(entry);
     const active = target && selected && target.spec.name === selected.spec.name && target.cls.key === selected.cls.key;
     return `<button class="rank-item ${active ? "active" : ""}" style="--class-color:#${target?.cls.color || "D8AA58"}" data-class="${target?.cls.key || ""}" data-spec="${target ? slug(target.spec.name) : ""}">
-      <span class="rank-num">${String(i + 1).padStart(2, "0")}</span><span class="rank-spec"><span class="rank-class" style="color:#${target?.cls.color || "D8AA58"}">${rankClass(entry)}</span>${entry.label || entry.spec}</span><span class="rank-dps">${Math.round(entry[scoreField]).toLocaleString("es-UY")}</span>
+      <span class="rank-num">${String(i + 1).padStart(2, "0")}</span><span class="rank-icon">${target ? `<img src="assets/class%20crest/${crestFiles[target.cls.key]}.png" alt=""/>` : ""}</span><span class="rank-spec"><span class="rank-class" style="color:#${target?.cls.color || "D8AA58"}">${rankClass(entry)}</span>${entry.label || entry.spec}</span><span class="rank-dps">${Math.round(entry[scoreField]).toLocaleString("es-UY")}</span>
     </button>`;
   }).join("");
   ranking.querySelectorAll(".rank-item").forEach((button) => button.addEventListener("click", () => {
@@ -113,16 +116,14 @@ function setRanking(ranking) {
 function renderHome() {
   selected = null;
   $("#welcome").classList.remove("hidden"); $("#class-view").classList.add("hidden"); $("#home-footer").classList.remove("hidden"); $("#detail").classList.add("hidden");
-  $("#crumb-class").textContent = "TODAS LAS CLASES";
-  const crestFiles = { warrior: "guerrero", paladin: "paladin", hunter: "cazador", shaman: "chaman", mage: "mago", priest: "sacerdote", warlock: "brujo", rogue: "picaro" };
-  $("#class-grid").innerHTML = data.classes.map((cls) => `<a class="class-card" style="--class-color:#${cls.color}" href="#${cls.key}"><img class="class-crest" src="assets/class%20crest/${crestFiles[cls.key]}.png" alt=""/><b>${cls.name}</b><span>${cls.specs.length} especializaciones · ver listas</span></a>`).join("");
+  $("#class-total").textContent = data.classes.length;
+  $("#class-grid").innerHTML = data.classes.map((cls) => `<a class="class-card" style="--class-color:#${cls.color}" href="#${cls.key}"><img class="class-crest" src="assets/class%20crest/${crestFiles[cls.key]}.png" alt=""/><b>${cls.name}</b><span>${cls.specs.length} especializaciones</span></a>`).join("");
   renderRanking();
 }
 
 function renderClassSelection(cls) {
   selected = null;
   $("#welcome").classList.add("hidden"); $("#class-view").classList.remove("hidden"); $("#home-footer").classList.remove("hidden"); $("#detail").classList.add("hidden");
-  $("#crumb-class").textContent = cls.name.toLocaleUpperCase("es");
   $("#class-title").textContent = `Especializaciones de ${cls.name}`;
   $("#class-description").textContent = `Elige una de las ${cls.specs.length} especializaciones disponibles para ver su lista de equipo recomendada.`;
   $("#spec-grid").innerHTML = cls.specs.map((spec) => {
@@ -131,80 +132,90 @@ function renderClassSelection(cls) {
     const tank = rankForSpec(spec, "tank", cls);
     const scores = [dps && `${Math.round(dps.dps).toLocaleString("es-UY")} DPS`, hps && `${Math.round(hps.hps).toLocaleString("es-UY")} HPS`, tank && `${Math.round(tank.tps).toLocaleString("es-UY")} TPS`].filter(Boolean);
     const meta = `${scores.join(" · ") || "Sin ranking publicado"} · ver lista BiS`;
-    const crestFiles = { warrior: "guerrero", paladin: "paladin", hunter: "cazador", shaman: "chaman", mage: "mago", priest: "sacerdote", warlock: "brujo", rogue: "picaro" };
-    return `<a class="class-card" style="--class-color:#${cls.color}" href="#${cls.key}/${slug(spec.name)}/alltime"><img class="spec-card-crest" src="assets/class%20crest/${crestFiles[cls.key]}.png" alt=""/><b>${spec.name}</b><span>${meta}</span></a>`;
+      return `<a class="class-card" style="--class-color:#${cls.color}" href="#${cls.key}/${slug(spec.name)}/alltime"><img class="spec-card-crest" src="assets/class%20crest/${crestFiles[cls.key]}.png" alt=""/><b>${spec.name}</b><span>${meta}</span></a>`;
   }).join("");
   renderRanking();
 }
 
-function parseWowheadTooltip(tooltip) {
-  const text = new DOMParser().parseFromString(tooltip, "text/html").body.textContent.replace(/\s+/g, " ");
-  const stats = {};
-  const capture = (pattern) => Number((text.match(pattern)?.[1] || "0").replaceAll(",", ""));
-  stats.strength = capture(/([+-]?\d+(?:\.\d+)?)\s+Strength/i);
-  stats.agility = capture(/([+-]?\d+(?:\.\d+)?)\s+Agility/i);
-  stats.stamina = capture(/([+-]?\d+(?:\.\d+)?)\s+Stamina/i);
-  stats.intellect = capture(/([+-]?\d+(?:\.\d+)?)\s+Intellect/i);
-  stats.spirit = capture(/([+-]?\d+(?:\.\d+)?)\s+Spirit/i);
-  stats.armor = capture(/([\d,]+)\s+Armor/i);
-  stats.attackPower = capture(/([+-]?\d+(?:\.\d+)?)\s+Attack Power/i);
-  stats.spellPower = capture(/([+-]?\d+(?:\.\d+)?)\s+(?:Spell Damage|Spell Power|Healing Spells)/i);
-  stats.hit = capture(/chance to hit by\s+([+-]?\d+(?:\.\d+)?)%/i);
-  stats.crit = capture(/chance to get a critical strike by\s+([+-]?\d+(?:\.\d+)?)%/i);
-  return stats;
+const qualityColors = ["#9d9d9d", "#ffffff", "#1eff00", "#0070dd", "#a335ee", "#ff8000", "#e6cc80", "#00ccff"];
+
+async function decorateItem(link, id) {
+  let item = catalog.items[id];
+  if (!item) {
+    // Newly added workbook items may not be in the local Forever catalog yet.
+    try {
+      const response = await fetch(`${WOWHEAD_TOOLTIP}${id}?dataEnv=16&locale=0`);
+      if (!response.ok) return;
+      item = await response.json();
+      if (!item.icon) return;
+      catalog.items[id] = item;
+    } catch {
+      return;
+    }
+  }
+  link.style.color = qualityColors[item.quality] || "inherit";
+  const icon = new Image();
+  icon.alt = "";
+  icon.src = `https://wow.zamimg.com/images/wow/icons/medium/${item.icon}.jpg`;
+  icon.onerror = () => icon.remove();
+  link.prepend(icon);
 }
 
-async function loadWowheadItem(piece) {
-  if (!piece.id) return null;
-  if (itemIndex.has(piece.id)) return itemIndex.get(piece.id);
-  try {
-    const response = await fetch(`${WOWHEAD_TOOLTIP}${piece.id}?dataEnv=4&locale=0`);
-    if (!response.ok) return null;
-    const record = await response.json();
-    const item = {name: record.name, quality: record.quality, icon: record.icon, stats: parseWowheadTooltip(record.tooltip)};
-    itemIndex.set(piece.id, item);
-    return item;
-  } catch {
-    return null;
+function renderGear(cls, spec) {
+  const list = $("#gear-list");
+  list.replaceChildren();
+  const progress = $("#gear-progress");
+  progress.max = spec.items.length;
+  function updateCount() {
+    progress.value = list.querySelectorAll("input:checked").length;
+    $("#piece-count").textContent = `${progress.value} de ${progress.max} piezas conseguidas`;
+    $("#save-note").textContent = persistent
+      ? "El progreso se guarda en este navegador para cada especialización."
+      : "No se pudo guardar el progreso. Tus marcas se perderán al recargar.";
   }
-}
-function renderGear(spec) {
-  $("#piece-count").textContent = `${spec.items.length} ${spec.items.length === 1 ? "pieza" : "piezas"}`;
-  $("#gear-list").innerHTML = spec.items.map((piece) => `<div class="gear-row">
-    <span class="slot-name">${piece.slot}</span><a class="item-name wowhead-link" href="${piece.url || `https://www.wowhead.com/search?q=${encodeURIComponent(piece.item)}`}" target="_blank" rel="noreferrer">${piece.item}</a><span class="item-origin">${piece.source || "Origen no indicado"}</span>
-  </div>`).join("");
-}
 
-let statsRequest = 0;
-async function renderStats(spec) {
-  const chart = $("#stats-chart"), footnote = $("#stats-footnote");
-  const request = ++statsRequest;
-  chart.innerHTML = `<div class="chart-loading"><span class="spinner"></span> Consultando atributos en Wowhead…</div>`;
-  const records = await Promise.all(spec.items.map(loadWowheadItem));
-  if (request !== statsRequest) return;
-  const totals = new Map(STAT_FIELDS.map(([field]) => [field, 0]));
-  const found = records.filter(Boolean).length;
-  for (const record of records) {
-    if (!record) continue;
-    for (const [field] of STAT_FIELDS) totals.set(field, totals.get(field) + Number(record.stats[field] || 0));
+  for (const piece of spec.items) {
+    const id = piece.id || catalog.missing[piece.item];
+    const key = JSON.stringify([cls.key, spec.name, piece.slot, id || piece.item]);
+    const row = document.createElement("div");
+    row.className = "gear-row";
+    row.innerHTML = `<span class="slot-name"></span>
+      <a class="item-name wowhead-link" target="_blank" rel="noopener noreferrer"></a>
+      <span class="item-origin"></span>
+      <label class="owned"><input type="checkbox"></label>`;
+    row.querySelector(".slot-name").textContent = piece.slot;
+    row.querySelector(".item-origin").textContent = piece.source || "Origen no indicado";
+    const link = row.querySelector("a");
+    link.textContent = piece.item;
+    link.href = id ? `https://www.wowhead.com/forever/item=${id}` : `https://www.wowhead.com/search?q=${encodeURIComponent(piece.item)}`;
+    if (id) decorateItem(link, id);
+    const box = row.querySelector("input");
+    box.setAttribute("aria-label", `Tengo ${piece.item} (${piece.slot})`);
+    box.checked = acquired.has(key);
+    box.addEventListener("change", () => {
+      if (box.checked) acquired.add(key);
+      else acquired.delete(key);
+      try {
+        localStorage.setItem(storageKey, JSON.stringify([...acquired]));
+        persistent = true;
+      } catch {
+        persistent = false;
+      }
+      updateCount();
+    });
+    list.append(row);
   }
-  const visible = STAT_FIELDS.map(([field, label]) => ({ field, label, value: Math.round(totals.get(field) * 10) / 10 })).filter((stat) => stat.value > 0);
-  if (!visible.length) {
-    chart.innerHTML = `<div class="chart-loading">Sin atributos publicados para estas piezas.</div>`;
-  } else {
-    const max = Math.max(...visible.map((stat) => stat.value));
-    chart.innerHTML = visible.map((stat) => `<div class="stat-row"><span class="stat-name">${stat.label}</span><div class="stat-track"><div class="stat-bar" style="width:${Math.max(4, stat.value / max * 100)}%"></div></div><span class="stat-value">${stat.value}</span></div>`).join("");
-  }
-  footnote.textContent = found ? `Atributos obtenidos de Wowhead para ${found} de ${spec.items.length} piezas. Solo se suman atributos que Wowhead publica en el tooltip.` : "Wowhead no devolvió atributos para estas piezas. Abre el enlace del objeto para consultar su ficha.";
+  updateCount();
 }
 
 function renderDetail(cls, spec) {
   selected = { cls, spec };
+  $("#class-view").classList.add("hidden");
+  $("#back-class").href = `#${cls.key}`;
+  $("#back-class").textContent = `← Especializaciones de ${cls.name}`;
   const specRanking = ["tank", "healing", "dps"].find((ranking) => rankForSpec(spec, ranking, cls)) || "dps";
   currentRanking = specRanking;
   $("#welcome").classList.add("hidden"); $("#home-footer").classList.add("hidden"); $("#detail").classList.remove("hidden");
-  $("#crumb-class").textContent = cls.name.toLocaleUpperCase("es");
-  const crestFiles = { warrior: "guerrero", paladin: "paladin", hunter: "cazador", shaman: "chaman", mage: "mago", priest: "sacerdote", warlock: "brujo", rogue: "picaro" };
   const crest = $("#hero-crest");
   crest.src = `assets/class%20crest/${crestFiles[cls.key]}.png`;
   crest.alt = `Escudo de ${cls.name}`;
@@ -217,10 +228,11 @@ function renderDetail(cls, spec) {
   $("#hero-metric-label").textContent = { dps: "DAÑO POR SEGUNDO", healing: "SANACIÓN POR SEGUNDO", tank: "AMENAZA POR SEGUNDO" }[specRanking];
   $("#hero-metric-source").textContent = { dps: "RANKING DPS", healing: "RANKING HPS", tank: "RANKING TPS" }[specRanking];
   $("#hero-dps").textContent = rank ? Math.round(rank[{ dps: "dps", healing: "hps", tank: "tps" }[specRanking]]).toLocaleString("es-UY") : "Sin dato";
-  renderGear(spec); renderStats(spec); renderRanking();
+  renderGear(cls, spec); renderRanking();
 }
 
 function handleRoute() {
+  window.scrollTo(0, 0);
   const route = location.hash.slice(1).split("/");
   if (route[0] === "home" || !route[0]) return renderHome();
   const cls = data.classes.find((entry) => entry.key === route[0]);
@@ -235,6 +247,7 @@ async function init() {
     const response = await fetch(DATA_URL);
     if (!response.ok) throw new Error("No se pudieron leer las listas locales.");
     data = await response.json();
+    catalog = await fetch("./assets/items.json").then(res => res.json()).catch(() => catalog);
     document.querySelectorAll(".ranking-tab").forEach((tab) => tab.addEventListener("click", () => setRanking(tab.dataset.ranking)));
     handleRoute();
     window.addEventListener("hashchange", handleRoute);
