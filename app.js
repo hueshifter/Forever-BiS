@@ -150,7 +150,6 @@ function renderRaids() {
     bar.value = raid.defeated;
     bar.setAttribute("aria-label", `Jefes derrotados en ${raid.name}`);
     bar.setAttribute("aria-valuetext", `${raid.defeated} de ${raid.total}`);
-    bar.style.setProperty("--bosses", raid.total);
     grid.append(card);
     defeated += raid.defeated;
     total += raid.total;
