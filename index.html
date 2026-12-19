@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#11100e" />
-    <meta name="description" content="Listas de equipo BiS y rankings DPS para WoW Forever." />
+    <meta name="description" content="Progreso de bandas de Khazad Dum, listas de equipo BiS y rankings para WoW Forever." />
     <title>Armería de Khazad Dum</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,7 +33,11 @@
 
       <main class="main-area">
         <header class="topbar">
-          <div class="crumb"><a href="#home">INICIO</a><b>/</b><a class="rooster-link" href="https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/guild/khazad-dum" target="_blank" rel="noopener noreferrer">HERMANDAD ↗</a></div>
+          <nav class="crumb" aria-label="Principal">
+            <a href="#home">INICIO</a><b aria-hidden="true">/</b>
+            <a href="#progreso">PROGRESO</a><b aria-hidden="true">/</b>
+            <a class="rooster-link" href="https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/guild/khazad-dum" target="_blank" rel="noopener noreferrer">HERMANDAD ↗</a>
+          </nav>
           <div class="top-actions"><span class="realm"><i></i> WoW Forever</span><span class="avatar"><img src="assets/Logo.png" alt="Armería de Khazad Dum" /></span></div>
         </header>
 
@@ -48,6 +52,28 @@
           </div>
           <h2 class="list-title">Clases <span id="class-total"></span></h2>
           <div class="class-grid" id="class-grid"></div>
+        </section>
+
+        <section id="raid-view" class="welcome hidden" aria-labelledby="raid-title">
+          <div class="raid-heading">
+            <img src="assets/Logo.png" alt="" />
+            <div>
+              <div class="eyebrow">KHAZAD DUM</div>
+              <h1 id="raid-title">Progreso de bandas</h1>
+            </div>
+            <p id="raid-summary"></p>
+          </div>
+          <div class="raid-grid" id="raid-grid"></div>
+          <template id="raid-template">
+            <article class="raid-card">
+              <img alt="" />
+              <div class="raid-info">
+                <h2></h2>
+                <strong></strong>
+                <progress></progress>
+              </div>
+            </article>
+          </template>
         </section>
 
         <section id="class-view" class="welcome hidden">

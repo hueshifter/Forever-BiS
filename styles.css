@@ -78,6 +78,7 @@ h1, h2, p { margin: 0 }
   font-size: 13px;
 }
 .crumb b { color: #ffffff44 }
+.crumb a[aria-current] { color: white; box-shadow: 0 3px var(--gold) }
 .avatar img { width: 36px; display: block }
 .realm { color: #eedac1 }
 .welcome, .detail-view, footer { max-width: 1260px; margin: auto }
@@ -129,3 +130,68 @@ progress::-moz-progress-bar { background: var(--gold) }
 .owned { display: grid; place-items: center; min-height: 44px; cursor: pointer }
 .owned input { width: 21px; height: 21px; accent-color: #78d38b; cursor: pointer }
 .gear-note { margin-top: 18px; font-size: 13px }
+
+.raid-heading {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: clamp(28px,4vw,56px) 0;
+  text-shadow: 0 2px 8px #000;
+}
+.raid-heading img { width: clamp(80px,8vw,120px); filter: drop-shadow(0 4px 8px #0009) }
+.raid-heading h1 { font-size: clamp(30px,3.1vw,50px); margin: 4px 0 0 }
+#raid-summary { margin-left: auto; color: #ffda84; font-weight: 700 }
+.raid-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px }
+.raid-card {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(115deg,#1c1d29,#11131d);
+  border: 1px solid #ffffff29;
+  box-shadow: 0 5px 16px #0003;
+}
+.raid-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  max-height: max(125px,18vh);
+  object-fit: cover;
+  border-bottom: 1px solid #ffffff1c;
+}
+.raid-info {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px 22px;
+}
+.raid-info h2 { color: #ffca52; font-size: clamp(17px,1.5vw,22px); line-height: 1.25; overflow-wrap: anywhere }
+.raid-info strong { font-size: 18px; font-variant-numeric: tabular-nums }
+.raid-info progress {
+  grid-column: 1 / -1;
+  align-self: end;
+  height: 9px;
+  appearance: none;
+  background: #40424f;
+  mask: linear-gradient(to right,black calc(100% - 3px),transparent 0) 0 0 / calc(100% / var(--bosses)) 100%;
+}
+.raid-info progress::-webkit-progress-bar { background: transparent }
+@media (min-width: 1101px) and (max-height: 800px) {
+  .raid-heading { padding-block: 26px }
+  .raid-heading img { width: 86px }
+}
+@media (max-width: 1100px) {
+  .raid-heading { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px }
+  .raid-heading img { grid-row: span 2 }
+  #raid-summary { margin-left: 0 }
+  .raid-grid { gap: 14px }
+  .raid-info { padding: 14px 16px 18px }
+}
+@media (max-width: 650px) {
+  .crumb { justify-content: space-between }
+  .raid-heading { gap: 4px 10px }
+  .raid-heading img { width: 16vw }
+  .raid-heading h1 { font-size: clamp(20px,6vw,28px) }
+  .raid-grid { grid-template-columns: 1fr }
+  .raid-card img { aspect-ratio: 3.5 / 1 }
+}

@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import posixpath
 import re
 from urllib.parse import quote
 import zipfile
@@ -13,6 +14,37 @@ NS = {
 }
 
 
+def read_raid_progress(archive, targets, rows):
+    for target in targets:
+        path = posixpath.normpath(posixpath.join("xl/worksheets", target)).lstrip("/")
+        table = ET.fromstring(archive.read(path))
+        if table.get("displayName", "").casefold() != "progreso":
+            continue
+
+        # Only the two columns inside Progreso belong on the public site.
+        columns = table.findall("m:tableColumns/m:tableColumn", NS)
+        if len(columns) != 2 or columns[1].get("name", "").strip().casefold() != "estado":
+            raise ValueError("Progreso debe tener dos columnas: nombre de la banda y estado.")
+        name_col, first, status_col, last = re.fullmatch(r"([A-Z]+)(\d+):([A-Z]+)(\d+)", table.attrib["ref"]).groups()
+        last_row = int(last) - int(table.get("totalsRowCount", 0))
+        raids = []
+        for number in range(int(first) + 1, last_row + 1):
+            row = rows.get(number, {})
+            name = (row.get(name_col) or "").strip()
+            status = (row.get(status_col) or "").strip()
+            if not name and not status:
+                continue
+            match = re.fullmatch(r"(\d+)\s*/\s*(\d+)", status)
+            if not name or not match:
+                raise ValueError(f"Progreso, fila {number}: se esperaba una banda y un estado como 3/7.")
+            defeated, total = map(int, match.groups())
+            if total == 0 or defeated > total:
+                raise ValueError(f"Progreso, fila {number}: estado inválido ({status}).")
+            raids.append({"name": name, "defeated": defeated, "total": total})
+        return raids
+    raise ValueError("Falta la tabla Progreso en Raid history.")
+
+
 def workbook_sheets():
     archive = zipfile.ZipFile(BOOK)
     strings_root = ET.fromstring(archive.read("xl/sharedStrings.xml"))
@@ -21,6 +53,7 @@ def workbook_sheets():
     relationships = ET.fromstring(archive.read("xl/_rels/workbook.xml.rels"))
     targets = {node.attrib["Id"]: node.attrib["Target"] for node in relationships}
     sheets = {}
+    raids = None
     for sheet in workbook.find("m:sheets", NS):
         target = targets[sheet.attrib[f"{{{NS['r']}}}id"]]
         sheet_path = "xl/" + target
@@ -33,7 +66,7 @@ def workbook_sheets():
             rel_id = hyperlink.attrib.get(f"{{{NS['r']}}}id")
             if rel_id and rel_id in rel_targets:
                 links[hyperlink.attrib["ref"]] = rel_targets[rel_id]
-        rows = []
+        rows = {}
         for row in root.findall(".//m:sheetData/m:row", NS):
             values = {}
             for cell in row.findall("m:c", NS):
@@ -44,9 +77,15 @@ def workbook_sheets():
                     values[column] = strings[int(value.text)] if cell.attrib.get("t") == "s" else value.text
                 if address in links:
                     values[column + "_url"] = links[address]
-            rows.append(values)
-        sheets[sheet.attrib["name"]] = rows
-    return sheets
+            rows[int(row.attrib["r"])] = values
+        sheets[sheet.attrib["name"]] = list(rows.values())
+        if sheet.attrib["name"].casefold() == "raid history":
+            tables = root.findall("m:tableParts/m:tablePart", NS)
+            paths = [rel_targets[part.attrib[f"{{{NS['r']}}}id"]] for part in tables]
+            raids = read_raid_progress(archive, paths, rows)
+    if raids is None:
+        raise ValueError("Falta la hoja Raid history.")
+    return sheets, raids
 
 
 def build_class(name, sheet, key):
@@ -95,7 +134,7 @@ def read_class_colors():
     return colors
 
 
-SHEETS = workbook_sheets()
+SHEETS, raids = workbook_sheets()
 class_colors = read_class_colors()
 rankings = []
 healing_rankings = []
@@ -143,7 +182,11 @@ class_sources = [
     ("Brujo", "Brujo", "warlock"),
     ("Pícaro", "Picaro", "rogue"),
 ]
-data = {"rankings": {"dps": rankings, "healing": healing_rankings, "tank": tank_rankings}, "classes": [build_class(*entry) for entry in class_sources]}
+data = {
+    "rankings": {"dps": rankings, "healing": healing_rankings, "tank": tank_rankings},
+    "classes": [build_class(*entry) for entry in class_sources],
+    "raids": raids,
+}
 with (PROJECT_ROOT / "data.json").open("w", encoding="utf-8") as output:
     json.dump(data, output, ensure_ascii=False, separators=(",", ":"))
-print(f"Exportadas {len(rankings)} rankings DPS, {len(healing_rankings)} rankings HPS, {len(tank_rankings)} rankings TPS, colores para {len(class_colors)} clases y {sum(len(c['specs']) for c in data['classes'])} listas.")
+print(f"Exportados {len(rankings)} rankings DPS, {len(healing_rankings)} rankings HPS, {len(tank_rankings)} rankings TPS, colores para {len(class_colors)} clases, {sum(len(c['specs']) for c in data['classes'])} listas y {len(raids)} bandas.")

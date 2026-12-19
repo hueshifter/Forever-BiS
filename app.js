@@ -1,4 +1,10 @@
 const DATA_URL = "./data.json";
+const RAID_IMAGES = {
+  "cumbre-rocanegra-superior": "raids/blackrock.jpg",
+  "las-cavernas-del-tumulo": "raids/barrow-deeps.avif",
+  "la-cima-hyjal": "raids/hyjal.avif",
+  "guarida-de-onyxia": "raids/onyxia.avif",
+};
 const WOWHEAD_TOOLTIP = "https://nether.wowhead.com/tooltip/item/";
 const RANK_NAMES = {
   sutileza: "Subtlety", combate: "Combat", asesinato: "Assasination", furia: "Fury", armas: "Arms",
@@ -113,9 +119,51 @@ function setRanking(ranking) {
   renderRanking();
 }
 
+function showView(view) {
+  for (const id of ["welcome", "class-view", "detail", "raid-view"]) {
+    $(`#${id}`).classList.toggle("hidden", id !== view);
+  }
+  $("#home-footer").classList.toggle("hidden", view !== "welcome" && view !== "class-view");
+  const page = { welcome: "#home", "raid-view": "#progreso" }[view];
+  document.querySelectorAll(".crumb a").forEach((link) => {
+    if (link.hash === page) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+function renderRaids() {
+  selected = null;
+  showView("raid-view");
+  const grid = $("#raid-grid");
+  grid.replaceChildren();
+  const raids = data.raids || [];
+  let defeated = 0;
+  let total = 0;
+  for (const raid of raids) {
+    const card = $("#raid-template").content.cloneNode(true);
+    const image = RAID_IMAGES[slug(raid.name)] || "classic-portal.jpg";
+    card.querySelector("img").src = `assets/${image}`;
+    card.querySelector("h2").textContent = raid.name;
+    card.querySelector("strong").textContent = `${raid.defeated}/${raid.total}`;
+    const bar = card.querySelector("progress");
+    bar.max = raid.total;
+    bar.value = raid.defeated;
+    bar.setAttribute("aria-label", `Jefes derrotados en ${raid.name}`);
+    bar.setAttribute("aria-valuetext", `${raid.defeated} de ${raid.total}`);
+    bar.style.setProperty("--bosses", raid.total);
+    grid.append(card);
+    defeated += raid.defeated;
+    total += raid.total;
+  }
+  $("#raid-summary").textContent = raids.length
+    ? `${defeated} de ${total} jefes derrotados`
+    : "Sin bandas registradas";
+  renderRanking();
+}
+
 function renderHome() {
   selected = null;
-  $("#welcome").classList.remove("hidden"); $("#class-view").classList.add("hidden"); $("#home-footer").classList.remove("hidden"); $("#detail").classList.add("hidden");
+  showView("welcome");
   $("#class-total").textContent = data.classes.length;
   $("#class-grid").innerHTML = data.classes.map((cls) => `<a class="class-card" style="--class-color:#${cls.color}" href="#${cls.key}"><img class="class-crest" src="assets/class%20crest/${crestFiles[cls.key]}.png" alt=""/><b>${cls.name}</b><span>${cls.specs.length} especializaciones</span></a>`).join("");
   renderRanking();
@@ -123,7 +171,7 @@ function renderHome() {
 
 function renderClassSelection(cls) {
   selected = null;
-  $("#welcome").classList.add("hidden"); $("#class-view").classList.remove("hidden"); $("#home-footer").classList.remove("hidden"); $("#detail").classList.add("hidden");
+  showView("class-view");
   $("#class-title").textContent = `Especializaciones de ${cls.name}`;
   $("#class-description").textContent = `Elige una de las ${cls.specs.length} especializaciones disponibles para ver su lista de equipo recomendada.`;
   $("#spec-grid").innerHTML = cls.specs.map((spec) => {
@@ -210,12 +258,11 @@ function renderGear(cls, spec) {
 
 function renderDetail(cls, spec) {
   selected = { cls, spec };
-  $("#class-view").classList.add("hidden");
+  showView("detail");
   $("#back-class").href = `#${cls.key}`;
   $("#back-class").textContent = `← Especializaciones de ${cls.name}`;
   const specRanking = ["tank", "healing", "dps"].find((ranking) => rankForSpec(spec, ranking, cls)) || "dps";
   currentRanking = specRanking;
-  $("#welcome").classList.add("hidden"); $("#home-footer").classList.add("hidden"); $("#detail").classList.remove("hidden");
   const crest = $("#hero-crest");
   crest.src = `assets/class%20crest/${crestFiles[cls.key]}.png`;
   crest.alt = `Escudo de ${cls.name}`;
@@ -234,6 +281,7 @@ function renderDetail(cls, spec) {
 function handleRoute() {
   window.scrollTo(0, 0);
   const route = location.hash.slice(1).split("/");
+  if (route[0] === "progreso") return renderRaids();
   if (route[0] === "home" || !route[0]) return renderHome();
   const cls = data.classes.find((entry) => entry.key === route[0]);
   if (cls && !route[1]) return renderClassSelection(cls);
