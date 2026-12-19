@@ -47,7 +47,7 @@
           <div>
           <div class="eyebrow"><span></span> WORLD OF WARCRAFT FOREVER</div>
           <h1>Armería de <em>Khazad Dum</em></h1>
-          <p>Rankings y equipo Pre-Raid BiS para cada especialización.</p>
+          <p>Rankings, talentos y equipo Pre-Raid BiS para cada especialización.</p>
           </div>
           </div>
           <h2 class="list-title">Clases <span id="class-total"></span></h2>
@@ -91,22 +91,47 @@
           <div class="hero" id="hero">
             <div class="hero-icon" id="hero-icon"><img id="hero-crest" alt="" /></div>
             <div class="hero-copy">
-              <div class="eyebrow"><span></span><span id="hero-class">CLASE</span><b>/</b> EQUIPO RECOMENDADO</div>
+              <div class="eyebrow"><span></span><span id="hero-class">CLASE</span><b>/</b> PRE-RAID</div>
               <h1 id="hero-title">Especialización</h1>
               <p id="hero-subtitle">Conjunto recomendado para maximizar tu potencial.</p>
             </div>
             <div class="dps-card"><small id="hero-metric-label">DAÑO POR SEGUNDO</small><strong id="hero-dps">—</strong><span id="hero-metric-source">CLASIFICACIÓN DPS</span></div>
           </div>
 
+          <nav class="spec-nav" aria-label="Guía de especialización">
+            <a id="gear-link">Lista BiS</a>
+            <a id="talent-link">Talentos</a>
+          </nav>
           <div class="content-grid">
             <section class="panel gear-panel">
-              <div class="panel-heading"><div><span class="section-kicker">EQUIPAMIENTO</span><h2>Lista BiS</h2></div><span class="piece-count" id="piece-count" role="status"></span></div>
+              <div class="panel-heading"><h2>Equipo recomendado</h2><span class="piece-count" id="piece-count" role="status"></span></div>
               <progress id="gear-progress" aria-label="Equipo conseguido"></progress>
               <div class="gear-head"><span>RANURA</span><span>OBJETO</span><span>ORIGEN</span><span>LO TENGO</span></div>
               <div id="gear-list" class="gear-list"></div>
               <div class="gear-note" id="save-note" role="status"></div>
             </section>
-
+            <section id="talent-panel" class="hidden" aria-label="Talentos">
+              <div class="panel-heading">
+                <h2 id="talent-split"></h2>
+                <button type="button" id="edit-talents" aria-expanded="false" aria-controls="talent-tools talent-controls">Ajustar puntos</button>
+              </div>
+              <div id="talent-tools" class="talent-actions hidden">
+                <input id="talent-code" aria-label="Código de talentos" readonly />
+                <button id="clear-talents">Vaciar</button>
+                <button id="restore-talents">Restaurar</button>
+              </div>
+              <div class="talent-toolbar">
+                <div id="talent-controls" class="talent-actions hidden">
+                  <button id="add-point" aria-pressed="true">+ Sumar</button>
+                  <button id="remove-point" aria-pressed="false">− Quitar</button>
+                  <button id="copy-talents">Copiar código</button>
+                  <strong id="points-left"></strong>
+                </div>
+                <p id="talent-status" role="status"></p>
+              </div>
+              <div id="talent-trees"></div>
+              <p class="gear-note">Los números indican los puntos asignados y el máximo de cada talento. Wowhead muestra la ficha del rango base.</p>
+            </section>
           </div>
           <footer class="detail-footer"><span>FOREVER BIS COMPENDIUM</span><span id="updated-note">Listas basadas en Hueshifter's Bis list</span><a class="changelog-link" href="changelog.txt">Changelog</a></footer>
         </section>
@@ -114,6 +139,7 @@
         <footer id="home-footer" class="home-footer hidden">Última actualización: 15/12/2026 <span>·</span> Creado por Hueshifter <span>·</span> <a class="changelog-link" href="changelog.txt">Changelog</a></footer>
       </main>
     </div>
+    <script src="talentos.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

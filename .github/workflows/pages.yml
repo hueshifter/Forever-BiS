@@ -28,7 +28,7 @@ jobs:
       - name: Preparar archivos del sitio
         run: |
           mkdir -p _site/assets
-          cp index.html app.js styles.css class-selection.css data.json changelog.txt .nojekyll _site/
+          cp index.html app.js talentos.js styles.css class-selection.css data.json talentos.json changelog.txt .nojekyll _site/
           cp -R assets/. _site/assets/
       - name: Subir archivos del sitio
         uses: actions/upload-pages-artifact@v4

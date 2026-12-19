@@ -210,3 +210,145 @@ progress::-moz-progress-bar { background: var(--gold) }
   .raid-grid { grid-template-columns: 1fr }
   .raid-card img { aspect-ratio: 3.5 / 1 }
 }
+
+.spec-nav {
+  display: flex;
+  gap: 26px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.spec-nav a {
+  padding: 8px 2px 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #e7dccc;
+}
+.spec-nav a:hover, .spec-nav [aria-current] { color: var(--gold) }
+.spec-nav [aria-current] { box-shadow: 0 2px var(--gold) }
+#talent-panel { container-type: inline-size }
+#talent-panel button:not(.talent-node), #talent-code {
+  background: #1c1d29;
+  border: 1px solid #ffffff35;
+  border-radius: 4px;
+  color: #ffcd61;
+  padding: 8px 14px;
+  font-weight: 600;
+}
+#talent-panel button:not(.talent-node):hover { border-color: var(--gold) }
+#talent-panel button[aria-pressed=true], #talent-panel #copy-talents {
+  background: linear-gradient(110deg,#ffd265,#efb02b);
+  color: #171108;
+}
+#talent-panel button:disabled { opacity: .5; cursor: default }
+.talent-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px }
+#talent-code { flex: 1; min-width: min(100%, 330px); font: 14px/1.5 monospace; color: white }
+#points-left { color: #ffcd61; margin-left: auto }
+#talent-status:not(:empty) { margin-bottom: 14px; color: #ffe1a4; font-size: 14px }
+.talent-toolbar:has(#talent-controls:not(.hidden)) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--night);
+  padding: 10px 0;
+  border-block: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+#talent-controls:not(.hidden) + #talent-status { margin-bottom: 0; min-height: 1.5em }
+button.talent-node { scroll-margin-top: 170px }
+#talent-trees {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(8px,1.6cqw,20px);
+}
+.talent-tree {
+  background: #131520;
+  border: 1px solid #ffffff29;
+  border-radius: 6px;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.talent-tree h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 5%;
+  font-size: clamp(14px,6cqw,18px);
+  border-bottom: 1px solid var(--line);
+}
+.talent-tree strong { color: #ffce5c; font-variant-numeric: tabular-nums }
+.talent-branch {
+  --size: min(16cqw,50px);
+  --stride: calc(var(--size) + 21px);
+  display: grid;
+  grid-template: repeat(7,var(--stride)) / repeat(4,1fr);
+  place-items: center;
+  padding: 8px 4% 16px;
+  background: linear-gradient(#070a1466,#050712b3),var(--tree-art) center/cover;
+}
+.talent-node {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  color: #d9d9de;
+  background: #14151e;
+  box-shadow: 0 2px 5px #000c;
+  border-radius: 5px;
+}
+.talent-node img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #777;
+  border-radius: inherit;
+  font-size: 10px;
+  filter: grayscale(1) brightness(.67);
+}
+.talent-node span {
+  position: absolute;
+  bottom: -7px;
+  right: -5px;
+  padding: 1px 4px;
+  font: 700 12px/1.2 Inter, sans-serif;
+  background: #090909;
+  border: 1px solid #555;
+  border-radius: 4px;
+}
+.talent-node.invested { color: #75ef85 }
+.talent-node.maxed { color: #ffd254 }
+.talent-node.invested :is(img,span) { border-color: currentColor; filter: none }
+.talent-node:is(:hover,:focus-visible) img { filter: none; border-color: white }
+.talent-node:is(.requires-above,.requires-left)::before {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  opacity: .72;
+  pointer-events: none;
+}
+.requires-above::before {
+  bottom: 100%;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: calc(var(--distance) * var(--stride) - var(--size));
+  clip-path: polygon(36% 0,64% 0,64% calc(100% - 7px),100% calc(100% - 7px),50% 100%,0 calc(100% - 7px),36% calc(100% - 7px));
+}
+.requires-left::before {
+  right: 100%;
+  top: calc(50% - 5px);
+  height: 10px;
+  width: calc(23cqw - var(--size));
+  clip-path: polygon(0 36%,calc(100% - 7px) 36%,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,calc(100% - 7px) 64%,0 64%);
+}
+@container (max-width: 670px) {
+  #talent-trees { grid-template-columns: 1fr; gap: 16px }
+  #talent-panel .panel-heading { gap: 8px; flex-wrap: wrap }
+  #talent-panel h2 { font-size: 15px }
+  #talent-panel button:not(.talent-node) { font-size: 13px; padding-inline: 10px }
+  .talent-branch { --size: min(15cqw,48px); --stride: calc(var(--size) + 18px) }
+  #talent-controls:not(.hidden) + #talent-status { min-height: 3em }
+}
+@media (max-height: 480px) {
+  .talent-toolbar:has(#talent-controls:not(.hidden)) { position: static }
+}

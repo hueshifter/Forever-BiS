@@ -172,13 +172,13 @@ function renderClassSelection(cls) {
   selected = null;
   showView("class-view");
   $("#class-title").textContent = `Especializaciones de ${cls.name}`;
-  $("#class-description").textContent = `Elige una de las ${cls.specs.length} especializaciones disponibles para ver su lista de equipo recomendada.`;
+  $("#class-description").textContent = `Elige una de las ${cls.specs.length} especializaciones disponibles para ver su equipo y talentos.`;
   $("#spec-grid").innerHTML = cls.specs.map((spec) => {
     const dps = rankForSpec(spec, "dps", cls);
     const hps = rankForSpec(spec, "healing", cls);
     const tank = rankForSpec(spec, "tank", cls);
     const scores = [dps && `${Math.round(dps.dps).toLocaleString("es-UY")} DPS`, hps && `${Math.round(hps.hps).toLocaleString("es-UY")} HPS`, tank && `${Math.round(tank.tps).toLocaleString("es-UY")} TPS`].filter(Boolean);
-    const meta = `${scores.join(" · ") || "Sin ranking publicado"} · ver lista BiS`;
+    const meta = `${scores.join(" · ") || "Sin ranking publicado"} · BiS y talentos`;
       return `<a class="class-card" style="--class-color:#${cls.color}" href="#${cls.key}/${slug(spec.name)}/alltime"><img class="spec-card-crest" src="assets/class%20crest/${crestFiles[cls.key]}.png" alt=""/><b>${spec.name}</b><span>${meta}</span></a>`;
   }).join("");
   renderRanking();
@@ -255,7 +255,7 @@ function renderGear(cls, spec) {
   updateCount();
 }
 
-function renderDetail(cls, spec) {
+function renderDetail(cls, spec, talents) {
   selected = { cls, spec };
   showView("detail");
   $("#back-class").href = `#${cls.key}`;
@@ -269,24 +269,36 @@ function renderDetail(cls, spec) {
   $("#hero").style.setProperty("--class-color", `#${cls.color}`);
   $("#hero-class").textContent = cls.name.toLocaleUpperCase("es");
   $("#hero-title").textContent = spec.name;
-  $("#hero-subtitle").textContent = `Equipo recomendado para ${spec.name} · ${cls.name}`;
+  $("#hero-subtitle").textContent = `Equipo y talentos de ${cls.name} · ${spec.name}`;
   const rank = rankForSpec(spec, specRanking, cls);
   $("#hero-metric-label").textContent = { dps: "DAÑO POR SEGUNDO", healing: "SANACIÓN POR SEGUNDO", tank: "AMENAZA POR SEGUNDO" }[specRanking];
   $("#hero-metric-source").textContent = { dps: "RANKING DPS", healing: "RANKING HPS", tank: "RANKING TPS" }[specRanking];
   $("#hero-dps").textContent = rank ? Math.round(rank[{ dps: "dps", healing: "hps", tank: "tps" }[specRanking]]).toLocaleString("es-UY") : "Sin dato";
-  renderGear(cls, spec); renderRanking();
+  const path = `#${cls.key}/${slug(spec.name)}`;
+  $("#gear-link").href = `${path}/alltime`;
+  $("#talent-link").href = `${path}/talentos`;
+  $(".spec-nav [aria-current]")?.removeAttribute("aria-current");
+  $(talents ? "#talent-link" : "#gear-link").setAttribute("aria-current", "page");
+  $(".gear-panel").classList.toggle("hidden", talents);
+  $("#talent-panel").classList.toggle("hidden", !talents);
+  if (talents) renderTalents(cls, spec);
+  else renderGear(cls, spec);
+  renderRanking();
 }
 
 function handleRoute() {
-  window.scrollTo(0, 0);
   const route = location.hash.slice(1).split("/");
+  const sameSpec = selected && route[0] === selected.cls.key && route[1] === slug(selected.spec.name);
+  if (!sameSpec) window.scrollTo(0, 0);
   if (route[0] === "progreso") return renderRaids();
   if (route[0] === "home" || !route[0]) return renderHome();
   const cls = data.classes.find((entry) => entry.key === route[0]);
   if (cls && !route[1]) return renderClassSelection(cls);
   if (route.length < 2) return renderHome();
   const spec = cls?.specs.find((entry) => slug(entry.name) === route[1]);
-  if (cls && spec) renderDetail(cls, spec); else renderHome();
+  if (!cls || !spec) return renderHome();
+  renderDetail(cls, spec, route[2] === "talentos");
+  if (sameSpec && window.matchMedia("(max-width: 880px)").matches) $(".spec-nav").scrollIntoView();
 }
 
 async function init() {
