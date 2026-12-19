@@ -70,11 +70,15 @@
   .dps-card strong { font-size: 24px }
   .dps-card span { display: none }
   .piece-count { font-size: 12px }
-  .gear-head, .gear-row { grid-template-columns: 1fr 50px; gap: 3px; padding: 10px 6px }
-  .gear-head span:is(:first-child,:nth-child(3)) { display: none }
+}
+@container (max-width: 710px) {
+  .gear-head, .gear-row { grid-template-columns: minmax(0,1fr) 58px; gap: 3px; padding: 10px 6px }
+  .gear-head span:is(:first-child,:nth-child(3),:nth-child(4)) { display: none }
   .gear-head { font-size: 10px }
-  .slot-name, .item-origin { font-size: 12px; grid-column: 1; margin-left: 46px }
+  .slot-name, .item-origin, .item-enchantment { font-size: 12px; grid-column: 1; margin-left: 46px }
+  .item-enchantment:empty { display: none }
+  .item-enchantment::before { content: "Encantamiento: "; font-weight: 700 }
   .item-name { grid-column: 1 }
   .item-name img { width: 38px; height: 38px }
-  .owned { grid-area: 1/2/4; height: 100% }
+  .owned { grid-area: 1/2/5; height: 100% }
 }

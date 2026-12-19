@@ -110,10 +110,11 @@ progress { display: block; width: 100%; height: 4px; border: 0; background: #fff
 progress::-webkit-progress-bar { background: #ffffff21 }
 progress::-webkit-progress-value { background: var(--gold) }
 progress::-moz-progress-bar { background: var(--gold) }
+.gear-panel { container-type: inline-size }
 .gear-head, .gear-row {
   display: grid;
-  grid-template-columns: 17% minmax(0,1.6fr) minmax(0,1fr) 80px;
-  gap: 16px;
+  grid-template-columns: 13% minmax(0,1.6fr) minmax(0,1fr) minmax(135px,1.25fr) 80px;
+  gap: clamp(8px,1.5cqw,16px);
   align-items: center;
   padding: 9px 16px;
   border-bottom: 1px solid #ffffff13;
@@ -127,6 +128,8 @@ progress::-moz-progress-bar { background: var(--gold) }
 .item-name img { width: 44px; height: 44px; border: 1px solid currentColor; box-shadow: 0 2px 5px #0008 }
 .item-name:hover { text-decoration: underline }
 .slot-name, .item-origin, .gear-note { color: #c8bfb3 }
+.item-enchantment { color: #8be3a2; font-weight: 500 }
+.item-enchantment:empty::before { content: "—"; color: #878795 }
 .owned { display: grid; place-items: center; min-height: 44px; cursor: pointer }
 .owned input { width: 21px; height: 21px; accent-color: #78d38b; cursor: pointer }
 .gear-note { margin-top: 18px; font-size: 13px }

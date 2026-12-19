@@ -32,4 +32,6 @@ Las imágenes de las bandas provienen del kit de fans de Blizzard (Rocanegra) y 
 
 ## Actualizar los datos de las listas
 
+En cada hoja de clase, escribe el encantamiento junto al objeto y su origen, en la columna `Encantamiento` de la especialización correspondiente. Las columnas son D, G y J, más M para la cuarta especialización de Paladín. Deja la celda vacía cuando no haya recomendación.
+
 Guarda los cambios en `database.xlsx` y ejecuta `python3 scripts/convert_workbook.py` desde la raíz del proyecto. El script regenera `data.json` con los rankings, las listas, los colores y los enlaces a Wowhead. Cuando una pieza carece de enlace en la planilla, el script genera un enlace de búsqueda por nombre en Wowhead. En GitHub Desktop, revisa el cambio de `data.json` antes de crear el commit.

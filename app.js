@@ -1,6 +1,7 @@
 const DATA_URL = "./data.json";
 const RAID_IMAGES = {
   "cumbre-rocanegra-superior": "raids/blackrock.jpg",
+  "cumbre-roca-negra-superior": "raids/blackrock.jpg",
   "las-cavernas-del-tumulo": "raids/barrow-deeps.avif",
   "la-cima-hyjal": "raids/hyjal.avif",
   "guarida-de-onyxia": "raids/onyxia.avif",
@@ -229,9 +230,11 @@ function renderGear(cls, spec) {
     row.innerHTML = `<span class="slot-name"></span>
       <a class="item-name wowhead-link" target="_blank" rel="noopener noreferrer"></a>
       <span class="item-origin"></span>
+      <span class="item-enchantment"></span>
       <label class="owned"><input type="checkbox"></label>`;
     row.querySelector(".slot-name").textContent = piece.slot;
     row.querySelector(".item-origin").textContent = piece.source || "Origen no indicado";
+    row.querySelector(".item-enchantment").textContent = piece.enchantment || "";
     const link = row.querySelector("a");
     link.textContent = piece.item;
     link.href = id ? `https://www.wowhead.com/forever/item=${id}` : `https://www.wowhead.com/search?q=${encodeURIComponent(piece.item)}`;

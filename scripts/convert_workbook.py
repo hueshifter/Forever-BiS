@@ -14,6 +14,11 @@ NS = {
 }
 
 
+def workbook_path(target):
+    # XLSX editors can store paths relative to xl/workbook.xml or to the package root.
+    return posixpath.normpath(posixpath.join("xl", target)).lstrip("/")
+
+
 def read_raid_progress(archive, targets, rows):
     for target in targets:
         path = posixpath.normpath(posixpath.join("xl/worksheets", target)).lstrip("/")
@@ -56,7 +61,7 @@ def workbook_sheets():
     raids = None
     for sheet in workbook.find("m:sheets", NS):
         target = targets[sheet.attrib[f"{{{NS['r']}}}id"]]
-        sheet_path = "xl/" + target
+        sheet_path = workbook_path(target)
         root = ET.fromstring(archive.read(sheet_path))
         rel_path = "xl/worksheets/_rels/" + target.split("/")[-1] + ".rels"
         rels = ET.fromstring(archive.read(rel_path)) if rel_path in archive.namelist() else None
@@ -95,6 +100,8 @@ def build_class(name, sheet, key):
         if column == "A" or not title.strip():
             continue
         source_column = chr(ord(column) + 1)
+        enchant_column = chr(ord(column) + 2)
+        has_enchants = rows[1].get(enchant_column, "").strip().casefold() in {"encantamiento", "enchantment"}
         items = []
         for row in rows[2:]:
             slot, item = row.get("A", "").strip(), row.get(column, "").strip()
@@ -103,6 +110,7 @@ def build_class(name, sheet, key):
                     "slot": slot,
                     "item": item,
                     "source": row.get(source_column, "").strip(),
+                    "enchantment": row.get(enchant_column, "").strip() if has_enchants else "",
                     "url": row.get(column + "_url", "") or ("https://www.wowhead.com/search?q=" + quote(item.strip())),
                     "id": int(match.group(1)) if (match := re.search(r"item=(\d+)", row.get(column + "_url", ""))) else None,
                 })
@@ -124,7 +132,7 @@ def read_class_colors():
     for name, path in sheets.items():
         if name not in {"Guerrero", "Paladin", "Cazador", "Chaman", "Mago", "Sacerdote", "Brujo", "Picaro"}:
             continue
-        sheet = ET.fromstring(archive.read("xl/" + path))
+        sheet = ET.fromstring(archive.read(workbook_path(path)))
         header = sheet.find(".//m:sheetData/m:row[@r='1']/m:c[@r='B1']", NS)
         xf = xfs[int(header.attrib.get("s", "0"))]
         fill = fills[int(xf.attrib.get("fillId", "0"))]
